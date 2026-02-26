@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Contactos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-shape background-shape--one"></div>
+  <div class="background-shape background-shape--two"></div>
+
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Gestion Personal</p>
+        <h1>Agenda de Contactos</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar modo de color">
+        <span id="themeToggleText">Modo oscuro</span>
+      </button>
+    </header>
+
+    <section class="panel">
+      <h2>Formulario de contacto</h2>
+      <form id="contactForm" class="form-grid">
+        <!-- 12 campos principales solicitados -->
+        <label>
+          Nombres
+          <input type="text" id="nombres" minlength="2" maxlength="60" required>
+        </label>
+        <label>
+          Apellidos
+          <input type="text" id="apellidos" minlength="2" maxlength="60" required>
+        </label>
+        <label>
+          Telefono
+          <input type="tel" id="telefono" inputmode="numeric" pattern="^\+?[0-9]{7,15}$" minlength="7" maxlength="20" required>
+        </label>
+        <label>
+          Correo electronico
+          <input type="email" id="correo" maxlength="120" required>
+        </label>
+        <label>
+          Empresa
+          <input type="text" id="empresa" minlength="2" maxlength="80" required>
+        </label>
+        <label>
+          Cargo
+          <input type="text" id="cargo" minlength="2" maxlength="80" required>
+        </label>
+        <label>
+          Direccion
+          <input type="text" id="direccion" minlength="4" maxlength="150" required>
+        </label>
+        <label>
+          Ciudad
+          <input type="text" id="ciudad" minlength="2" maxlength="80" required>
+        </label>
+        <label>
+          Pais
+          <input type="text" id="pais" minlength="2" maxlength="80" required>
+        </label>
+        <label>
+          Fecha de nacimiento
+          <div class="birthdate-group">
+            <select id="nacimientoDia" required>
+              <option value="">Dia</option>
+            </select>
+            <select id="nacimientoMes" required>
+              <option value="">Mes</option>
+            </select>
+            <select id="nacimientoAnio" required>
+              <option value="">Anio</option>
+            </select>
+          </div>
+          <!-- Campo oculto con formato estandar para guardar y validar -->
+          <input type="hidden" id="fechaNacimiento">
+        </label>
+        <label>
+          Categoria
+          <select id="categoria" required>
+            <option value="">Selecciona una opcion</option>
+            <option value="Familia">Familia</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Amistad">Amistad</option>
+            <option value="Proveedor">Proveedor</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label class="full-width">
+          Notas
+          <textarea id="notas" rows="3" maxlength="250" placeholder="Informacion adicional del contacto"></textarea>
+        </label>
+
+        <!-- Mensaje de validacion y estado -->
+        <p id="formFeedback" class="form-feedback full-width" aria-live="polite"></p>
+
+        <div class="form-actions full-width">
+          <button id="submitBtn" type="submit" class="btn btn--primary">Registrar contacto</button>
+          <button id="cancelEditBtn" type="button" class="btn btn--ghost" hidden>Cancelar edicion</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel__title">
+        <h2>Listado de contactos</h2>
+        <p id="contactCounter">0 contactos</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre completo</th>
+              <th>Telefono</th>
+              <th>Correo</th>
+              <th>Empresa / Cargo</th>
+              <th>Ubicacion</th>
+              <th>Categoria</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="contactTableBody">
+            <tr>
+              <td colspan="7" class="empty-state">Aun no hay contactos registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
